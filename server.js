@@ -3,7 +3,7 @@ const { default: makeWASocket, useMultiFileAuthState, fetchLatestBaileysVersion 
 const pino = require('pino');
 const app = express();
 const PORT = process.env.PORT || 3000;
-const OWNER = '9647869407396';
+const OWNER = '905366875375';
 const BOT_NAME = 'ZALIM-MD';
 app.use((req,res,next)=>{ res.header('Access-Control-Allow-Origin','*'); next(); });
 app.get('/',(req,res)=>res.send('ZALIM-MD Online ✅'));
