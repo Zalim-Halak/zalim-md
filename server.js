@@ -11,7 +11,7 @@ app.get('/pair', async (req,res)=>{
   let number = (req.query.number||'').replace(/[^0-9]/g,'');
   if(!number) return res.json({error:'number missing'});
   try{
-    const {state, saveCreds} = await useMultiFileAuthState('./sessions/'+number);
+    const {state, saveCreds} = await useMultiFileAuthState('./sessions2/'+number);
     const {version} = await fetchLatestBaileysVersion();
     const sock = makeWASocket({version, auth:state, logger:pino({level:'silent'}), printQRInTerminal:false, browser:[BOT_NAME,'Chrome','1.0.0']});
     sock.ev.on('creds.update', saveCreds);
